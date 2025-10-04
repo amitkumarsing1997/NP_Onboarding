@@ -1,0 +1,526 @@
+
+
+
+
+USE [PHAAnalytics]
+GO
+
+/****** Object:  Table [dbo].[NP_CredentialIHA]    Script Date: 10/4/2025 12:43:57 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[NP_CredentialIHA](
+	[ClientName] [varchar](255) NULL,
+	[StateS] [varchar](50) NULL,
+	[NPI] [int] NULL,
+	[Provider Last Name] [varchar](100) NULL,
+	[Provider First Name] [varchar](100) NULL,
+	[Advantmed Status] [varchar](50) NULL,
+	[Advantmed Approved Date] [datetime] NULL,
+	[Termed Date] [datetime] NULL,
+	[Sent to Client] [varchar](50) NULL,
+	[Client Approval Date] [datetime] NULL,
+	[Advantmed Go Live Date] [datetime] NULL,
+	[Notes] [varchar](255) NULL
+) ON [PRIMARY]
+GO
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+USE [PHAAnalytics]
+GO
+
+/****** Object:  Table [dbo].[Np_Onboarding_and_Credentialing]    Script Date: 10/4/2025 12:43:43 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Np_Onboarding_and_Credentialing](
+	[Emp_ID] [varchar](50) NOT NULL,
+	[HR_Documentation_Complete_Date] [date] NULL,
+	[Phone] [varchar](20) NULL,
+	[Email] [varchar](255) NULL,
+	[Success_Factors_Details_Sent_Date] [date] NULL,
+	[Success_Factor_Modules_Completed_On] [date] NULL,
+	[Withdrawal_Date] [date] NULL,
+	[Withdrawn_Reason] [varchar](255) NULL,
+	[Initial] [varchar](10) NULL,
+	[Credentialing_Status] [varchar](100) NULL,
+	[Cred_Completed_Date] [date] NULL,
+	[HR_Documentation_initiated_Date] [date] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Emp_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 95, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[Np_Onboarding_and_Credentialing]  WITH CHECK ADD FOREIGN KEY([Emp_ID])
+REFERENCES [dbo].[Np_onboarding_NP_Detials] ([Emp_Id])
+GO
+
+
+
+
+
+
+
+
+
+
+
+
+
+USE [PHAAnalytics]
+GO
+
+/****** Object:  Table [dbo].[Np_Onboarding_Comment]    Script Date: 10/4/2025 12:43:26 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Np_Onboarding_Comment](
+	[Emp_Id] [int] NOT NULL,
+	[Username] [nvarchar](255) NOT NULL,
+	[Comment] [nvarchar](max) NOT NULL,
+	[DateTime] [datetime] NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[Np_Onboarding_Comment] ADD  DEFAULT (getdate()) FOR [DateTime]
+GO
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+USE [PHAAnalytics]
+GO
+
+/****** Object:  Table [dbo].[Np_Onboarding_History]    Script Date: 10/4/2025 12:43:03 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Np_Onboarding_History](
+	[Emp_Id] [int] NOT NULL,
+	[Username] [nvarchar](255) NOT NULL,
+	[StageName] [nvarchar](255) NOT NULL,
+	[ParameterName] [nvarchar](255) NOT NULL,
+	[Information] [nvarchar](max) NULL,
+	[DateTime] [datetime] NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[Np_Onboarding_History] ADD  DEFAULT (getdate()) FOR [DateTime]
+GO
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+USE [PHAAnalytics]
+GO
+
+/****** Object:  Table [dbo].[Np_Onboarding_Master_TEST]    Script Date: 10/4/2025 12:42:45 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Np_Onboarding_Master_TEST](
+	[Onboarding_POC] [nvarchar](255) NULL,
+	[MRF_ID] [int] NULL,
+	[MRF_Approved_Date] [date] NULL,
+	[Job_Title_Offered] [nvarchar](255) NULL,
+	[Employment_Status_Offered] [nvarchar](255) NULL,
+	[Recruiter] [nvarchar](255) NULL,
+	[Source] [nvarchar](255) NULL,
+	[Full_Name] [nvarchar](255) NULL,
+	[Overall_Status] [nvarchar](255) NULL,
+	[NP_Status_in_SF] [nvarchar](255) NULL,
+	[State_of_Work] [nvarchar](100) NULL,
+	[County_of_Work] [nvarchar](100) NULL,
+	[Level_of_Difficulty] [nvarchar](50) NULL,
+	[Offer_Sent] [date] NULL,
+	[Offer_Acceptance_Date] [date] NULL,
+	[Offer_Acceptance_TAT] [int] NULL,
+	[Estimated_Onboarding_Completion_Target_Date] [date] NULL,
+	[Estimated_Training_Completion_Target_Date] [date] NULL,
+	[Hours_per_month_Committed] [int] NULL,
+	[HR_Documentation_Initiated_Date] [date] NULL,
+	[HR_Documentation_Complete_Date] [date] NULL,
+	[HR_Documentation_TAT] [int] NULL,
+	[Phone] [nvarchar](20) NULL,
+	[Email] [nvarchar](255) NULL,
+	[Success_Factors_Details_Sent_Date] [date] NULL,
+	[Success_Factor_Modules_Completed_On] [date] NULL,
+	[SF_Completion_TAT] [int] NULL,
+	[Emp_ID] [int] NOT NULL,
+	[Hire_Date_in_SF] [date] NULL,
+	[Withdrawal_Date] [date] NULL,
+	[Withdrawn_Reason] [nvarchar](255) NULL,
+	[Initial] [nvarchar](50) NULL,
+	[Credentialing_Status] [nvarchar](100) NULL,
+	[Cred_Start_Date] [date] NULL,
+	[Cred_Completed_Date] [date] NULL,
+	[Cred_TAT] [int] NULL,
+	[Screenings] [nvarchar](255) NULL,
+	[Training_Start] [date] NULL,
+	[Training_CP_Debrief] [nvarchar](255) NULL,
+	[Training_Mock_Completion] [nvarchar](255) NULL,
+	[Training_TAT] [int] NULL,
+	[Equipment_Start_Date] [date] NULL,
+	[Equipment_Shipped_Date] [date] NULL,
+	[Equip_Trk] [nvarchar](255) NULL,
+	[IT_Ticket_Raised_For_Tablet_Configuration] [date] NULL,
+	[Equipment_TAT] [int] NULL,
+	[Go_Live_Stage] [nvarchar](255) NULL,
+	[First_Appointment_Date] [date] NULL,
+	[Actual_Onboarding_Completed_Date] [date] NULL,
+	[Time_to_Fill] [int] NULL,
+	[Time_to_Start] [int] NULL,
+	[Time_to_Go_Live] [int] NULL,
+	[Time_from_Offer_Acceptance_to_Onboarding] [int] NULL,
+	[Time_from_Onboarding_Completed_to_Go_Live] [int] NULL,
+	[Success_at_Offer_Stage] [nvarchar](50) NULL,
+	[Success_at_HR_Doc_Stage] [nvarchar](50) NULL,
+	[Success_at_Cred_Stage] [nvarchar](50) NULL,
+	[Success_at_Training_Stage] [nvarchar](50) NULL,
+	[Success_at_Equipment_Stage] [nvarchar](50) NULL,
+	[Average_Onboarding_TAT] [int] NULL,
+	[Average_Offer_TAT] [int] NULL,
+	[Average_HR_Doc_TAT] [int] NULL,
+	[Average_Cred_TAT] [int] NULL,
+	[Average_Training_TAT] [int] NULL,
+	[Average_Equipment_TAT] [int] NULL,
+	[Projected_Completion_of_Onboarding] [date] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Emp_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[Np_Onboarding_Master_TEST] ADD  CONSTRAINT [DF_Emp_ID]  DEFAULT ('N/A') FOR [Emp_ID]
+GO
+
+
+
+
+
+
+
+
+
+
+
+USE [PHAAnalytics]
+GO
+
+/****** Object:  Table [dbo].[Np_onboarding_NP_Detials]    Script Date: 10/4/2025 12:42:22 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Np_onboarding_NP_Detials](
+	[Emp_Id] [varchar](50) NOT NULL,
+	[NP_Name] [varchar](50) NOT NULL,
+	[Created_By] [varchar](50) NOT NULL,
+	[Created_DateTime] [datetime] NULL,
+	[Hire_Date] [date] NULL,
+	[New_Emp_Id] [varchar](50) NULL,
+	[New_Hire_Date] [date] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Emp_Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 95, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+
+
+
+
+
+
+
+
+
+USE [PHAAnalytics]
+GO
+
+/****** Object:  Table [dbo].[Np_onboarding_Pre_Onboarding]    Script Date: 10/4/2025 12:40:23 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Np_onboarding_Pre_Onboarding](
+	[Emp_Id] [varchar](50) NOT NULL,
+	[Onboarding_POC] [varchar](100) NULL,
+	[MRF_ID] [varchar](50) NULL,
+	[MRF_Approved_Date] [datetime] NULL,
+	[Job_Title_Offered] [varchar](100) NULL,
+	[Employment_Status_Offered] [varchar](50) NULL,
+	[Source] [varchar](100) NULL,
+	[Full_Name] [varchar](150) NULL,
+	[State_of_Work] [varchar](50) NULL,
+	[County_of_Work] [varchar](100) NULL,
+	[Offer_Acceptance_Date] [date] NULL,
+	[Hours_per_Month_Commited] [int] NULL,
+	[Recruiter] [varchar](100) NULL,
+	[Offer_Sent] [date] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Emp_Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 95, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[Np_onboarding_Pre_Onboarding]  WITH CHECK ADD FOREIGN KEY([Emp_Id])
+REFERENCES [dbo].[Np_onboarding_NP_Detials] ([Emp_Id])
+GO
+
+
+
+
+
+
+
+USE [PHAAnalytics]
+GO
+
+/****** Object:  Table [dbo].[Np_onboarding_Procurement]    Script Date: 10/4/2025 12:40:38 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Np_onboarding_Procurement](
+	[Emp_Id] [varchar](50) NOT NULL,
+	[Equipment_Shipped_Date] [date] NULL,
+	[Equip_Trk_No] [varchar](100) NULL,
+	[IT_Ticket_Raised_For_Tablet_Configuration_On] [date] NULL,
+	[Screening_MD_Bag_Equipment_Tracking_Number] [varchar](100) NULL,
+	[Screening_MD_Bag_Equipment_Shipped_Date] [date] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Emp_Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 95, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[Np_onboarding_Procurement]  WITH CHECK ADD FOREIGN KEY([Emp_Id])
+REFERENCES [dbo].[Np_onboarding_NP_Detials] ([Emp_Id])
+GO
+
+
+
+
+
+
+
+
+USE [PHAAnalytics]
+GO
+
+/****** Object:  Table [dbo].[Np_Onboarding_Support]    Script Date: 10/4/2025 12:40:59 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Np_Onboarding_Support](
+	[Emp_ID] [varchar](50) NOT NULL,
+	[First_Appointment_Date] [date] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Emp_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 95, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[Np_Onboarding_Support]  WITH CHECK ADD  CONSTRAINT [FK_Np_Onboarding_Support_EmpID] FOREIGN KEY([Emp_ID])
+REFERENCES [dbo].[Np_onboarding_NP_Detials] ([Emp_Id])
+GO
+
+ALTER TABLE [dbo].[Np_Onboarding_Support] CHECK CONSTRAINT [FK_Np_Onboarding_Support_EmpID]
+GO
+
+
+
+
+
+
+
+
+
+
+
+
+USE [PHAAnalytics]
+GO
+
+/****** Object:  Table [dbo].[Np_onboarding_Training]    Script Date: 10/4/2025 12:41:12 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Np_onboarding_Training](
+	[Emp_Id] [varchar](50) NOT NULL,
+	[Screenings] [varchar](255) NULL,
+	[Training_CP_Debrief] [date] NULL,
+	[Training_Mock_Completion] [date] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Emp_Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 95, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[Np_onboarding_Training]  WITH CHECK ADD FOREIGN KEY([Emp_Id])
+REFERENCES [dbo].[Np_onboarding_NP_Detials] ([Emp_Id])
+GO
+
+
+
+
+
+
+
+USE [PHAAnalytics]
+GO
+
+/****** Object:  Table [dbo].[Np_Onboarding_User_Data]    Script Date: 10/4/2025 12:41:26 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Np_Onboarding_User_Data](
+	[User_ID] [varchar](255) NOT NULL,
+	[Password] [varchar](255) NOT NULL,
+	[Job_Role] [varchar](50) NULL,
+	[Created_Date_Time] [datetime] NULL,
+	[Approved_By] [varchar](255) NULL,
+	[Approved_Date_Time] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[User_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 95, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[Np_Onboarding_User_Data] ADD  DEFAULT (getdate()) FOR [Created_Date_Time]
+GO
+
+ALTER TABLE [dbo].[Np_Onboarding_User_Data] ADD  CONSTRAINT [DF_approved_by]  DEFAULT ('Approval Pending') FOR [Approved_By]
+GO
+
+ALTER TABLE [dbo].[Np_Onboarding_User_Data]  WITH CHECK ADD  CONSTRAINT [FK_Np_Onboarding_User_Data_Job_Role] FOREIGN KEY([Job_Role])
+REFERENCES [dbo].[Np_onboarding_User_Rights] ([Job_Role])
+GO
+
+ALTER TABLE [dbo].[Np_Onboarding_User_Data] CHECK CONSTRAINT [FK_Np_Onboarding_User_Data_Job_Role]
+GO
+
+
+
+
+
+
+
+
+
+
+USE [PHAAnalytics]
+GO
+
+/****** Object:  Table [dbo].[Np_onboarding_User_Rights]    Script Date: 10/4/2025 12:41:44 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Np_onboarding_User_Rights](
+	[Job_Role] [varchar](50) NOT NULL,
+	[User_Rights] [varchar](100) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Job_Role] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+
+
+
+
+
+
+
+
+
+
+

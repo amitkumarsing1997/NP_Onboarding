@@ -1,0 +1,12 @@
+
+python -m PyInstaller --noconsole --onefile --icon=logo.ico --add-data "logo.ico;." NP_Onboarding.py
+python -m PyInstaller --noconsole --onefile --icon=logo.ico --add-data "logo.ico;." --add-data "Images;Images" Home.py
+python -m PyInstaller --noconsole --onefile --icon=logo.ico --add-data "logo.ico;." --add-data "Images;Images" Stage.py
+python -m PyInstaller --noconsole --onefile --icon=logo.ico --add-data "logo.ico;." UserList.py
+python -m PyInstaller --noconsole --onefile --icon=logo.ico --add-data "logo.ico;." StagesSQLFunction.py
+python -m PyInstaller --noconsole --onefile --icon=logo.ico --add-data "logo.ico;." SignUp.py
+python -m PyInstaller --noconsole --onefile --icon=logo.ico --add-data "logo.ico;." NpDetails.py
+python -m PyInstaller --noconsole --onefile --icon=logo.ico --add-data "logo.ico;." DupNPName.py
+python -m PyInstaller --noconsole --onefile --icon=logo.ico --add-data "logo.ico;." Dashboard.py
+python -m PyInstaller --noconsole --onefile --icon=logo.ico --add-data "logo.ico;." ChangePass.py
+python -m PyInstaller --noconsole --onefile --icon=logo.ico --add-data "logo.ico;." AddNewNP.py
